@@ -146,3 +146,32 @@ function finishChapter(chapterNum: number) {
 ### `src/components/TeacherOverrideModal.tsx`
 - Accessible via the subtle gear icon button in the hub header (`aria-label="Teacher Override Settings"`).
 - Lets teachers toggle Chambers 1–7, unlock all 7 chambers, jump directly into the Chapter 7 Finale Choice preview, or reset all vault progress during live classroom projection.
+
+---
+
+## 6. Simulation Types & Self-Contained Chapter Modules (`ch1` Reference)
+
+### `src/types/simulation.ts`
+Defines the canonical submission handoff contract passed from any chapter into `<ClassroomExporter submission={...} />`:
+- `DifficultyModeUpper`: `'G1' | 'G2G3'`
+- `StudentSubmissionData`: `{ chapterNum, shortTitle, chapterTitle, difficultyMode, scoreSummary, keyLabel?, endingBadge?, artifactItems?, reflectionPrompt, defaultReflection? }`
+- `formatSubmissionFilename(studentClass, studentName, chapterNum, shortTitle)` → `{CLASS}_{SANITISED_NAME}_Ch{chapterNum}_{shortTitle}.png` (e.g., `3E2_TAN_MEI_LING_Ch1_InkManifesto.png`).
+
+### `selfContainedLifecycle` Registration
+When a chapter manages its own intro cutscene (`CutscenePlayer`), completion cliffhanger, `unlockVaultKey(chapterNum)` call, and `StudentSubmissionData` handoff, register it with `{ selfContainedLifecycle: true }`:
+
+```ts
+import { registerChapterComponent } from '../chapterRegistry';
+import { InkManifestoGame } from './InkManifestoGame';
+
+registerChapterComponent(1, InkManifestoGame, {
+  selfContainedLifecycle: true,
+});
+```
+
+### Reference Implementation: `src/chapters/ch1/` ("The Ink Manifesto")
+- `ch1Data.ts` — 4 neon inkwell bottles, 4 authentic Sec 3 SS Chapter 1 rounds (`G1` / `G2G3`), and `ss_trials_ch1_state` persistence helpers.
+- `Ch1IntroBeats.tsx` — 4-beat `CutscenePlayer` sequence (`Slash Intro`, KOMA `smirk` pitch, 4-card Cast Splash Grid, Title Slam with `"PICK UP THE PEN"` CTA).
+- `InkManifestoGame.tsx` — Redact-and-Rewrite Neon Fountain Pen mechanic (slash forgery → pick inkwell → handwriting flourish + wax stamp / ink-blot retry → cast & KOMA `glitch` reactions → Reset Chamber).
+- `Ch1CliffhangerOverlay.tsx` — 2-card reveal (`KEY 1/7 UNLOCKED · OATH SHARD` with alarmed KOMA + Wei Jie's torn `MEMO 01/07` slip) handing off to `ClassroomExporter`.
+

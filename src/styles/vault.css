@@ -1,3 +1,4 @@
+@layer base {
 *,
 *::before,
 *::after {
@@ -46,7 +47,9 @@ button:disabled {
   outline: var(--focus-ring);
   outline-offset: 3px;
 }
+}
 
+@layer components {
 /* Visually hidden utility for screen-reader context */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
@@ -90,6 +93,7 @@ dialog::backdrop {
 }
 
 .noir-dialog {
+  margin: auto;
   padding: 0;
   border: 3px solid var(--paper-bone);
   border-radius: var(--radius-panel);
@@ -1308,7 +1312,7 @@ dialog::backdrop {
   flex-direction: column;
   gap: 0.75rem;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   background: var(--bg-deep);
   border: 2px solid var(--line-strong);
   padding: 0.9rem;
@@ -1445,5 +1449,99 @@ dialog::backdrop {
 
   .cutscene-portrait {
     width: 170px;
+  }
+}
+}
+
+/* Chapter 1 — The Ink Manifesto Animations */
+@keyframes ch1-nib-move {
+  0% { transform: translate(-240px, -110px) rotate(-18deg); opacity: 0.2; }
+  75% { transform: translate(240px, 110px) rotate(-18deg); opacity: 1; }
+  100% { transform: translate(210px, 95px) rotate(-18deg); opacity: 1; }
+}
+
+@keyframes ch1-stroke-draw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ch1-strike-draw {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ch1-wax-drop {
+  0% { transform: scale(2.15) rotate(-22deg); opacity: 0; }
+  65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+}
+
+@keyframes ch1-blot-pop {
+  0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  55% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes ch1-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-6px, 3px, 0); }
+  40% { transform: translate3d(6px, -4px, 0); }
+  60% { transform: translate3d(-4px, -2px, 0); }
+  80% { transform: translate3d(4px, 2px, 0); }
+}
+
+@keyframes ch1-spark-spin {
+  from { transform: rotate(0deg) scale(0.95); opacity: 0.85; }
+  50% { transform: rotate(180deg) scale(1.04); opacity: 1; }
+  to { transform: rotate(360deg) scale(0.95); opacity: 0.85; }
+}
+
+.ch1-ink-trail {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+}
+
+.ch1-handwriting {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+}
+
+.ch1-strikethrough {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 0;
+}
+
+.ch1-torn-edge {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 93%, 96% 99%, 91% 92%, 85% 100%, 79% 94%,
+    73% 99%, 66% 93%, 59% 100%, 52% 94%, 45% 99%, 39% 92%, 31% 100%,
+    25% 94%, 18% 99%, 11% 93%, 5% 100%, 0% 94%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch1-nib-slash {
+    animation: ch1-nib-move 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .ch1-ink-trail {
+    animation: ch1-stroke-draw 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .ch1-handwriting {
+    animation: ch1-stroke-draw 1.15s ease-out forwards;
+  }
+  .ch1-strikethrough {
+    animation: ch1-strike-draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .ch1-wax-slam {
+    animation: ch1-wax-drop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .ch1-blot-splatter {
+    animation: ch1-blot-pop 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .ch1-screen-shake {
+    animation: ch1-shake 0.36s ease-in-out 1;
+  }
+  .ch1-spark-burst {
+    animation: ch1-spark-spin 16s linear infinite;
   }
 }

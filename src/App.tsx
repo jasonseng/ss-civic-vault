@@ -1,4 +1,14 @@
 import { useState } from 'react';
+import './chapters/ch1';
+import {
+  CH1_FULL_TITLE,
+  CH1_KEY_LABEL,
+  CH1_REFLECTION_PROMPT,
+  CH1_SHORT_TITLE,
+  buildCh1Artifacts,
+  computeCh1Accuracy,
+  loadCh1State,
+} from './chapters/ch1/ch1Data';
 import { ChamberRoomShell } from './components/ChamberRoomShell';
 import { ClassroomExporter } from './components/ClassroomExporter';
 import { CutscenePlayer } from './components/CutscenePlayer';
@@ -10,16 +20,18 @@ import {
   SERIES_TITLE,
   resolveCopy,
 } from './data/storyData';
+import { toUpperDifficulty, type StudentSubmissionData } from './types/simulation';
 import { formatKeyLabel, useVaultProgress } from './utils/vaultProgress';
 
 interface ExportModalState {
   chapterNum?: number;
-  chapterTitle: string;
+  chapterTitle?: string;
   score?: number;
   maxScore?: number;
   reflectionPrompt?: string;
   keyLabel?: string;
   endingBadge?: string | null;
+  submission?: StudentSubmissionData;
 }
 
 export function App() {
@@ -51,6 +63,29 @@ export function App() {
   };
 
   const handleExportFromHub = (chapterNum?: number) => {
+    if (chapterNum === 1 && progress.unlockedKeys.includes(1)) {
+      const upperMode = toUpperDifficulty(difficulty);
+      const ch1State = loadCh1State();
+      const ch1Accuracy = computeCh1Accuracy(ch1State);
+      setExportState({
+        submission: {
+          chapterNum: 1,
+          shortTitle: CH1_SHORT_TITLE,
+          chapterTitle: CH1_FULL_TITLE,
+          difficultyMode: upperMode,
+          scoreSummary:
+            ch1Accuracy.sealedCount === 4
+              ? ch1Accuracy.scoreSummary
+              : '4/4 Clauses Sealed · Oath Shard Verified',
+          keyLabel: CH1_KEY_LABEL,
+          endingBadge: progress.endingBadge,
+          artifactItems: buildCh1Artifacts(upperMode),
+          reflectionPrompt: CH1_REFLECTION_PROMPT,
+        },
+      });
+      return;
+    }
+
     if (chapterNum) {
       const arc = CHAPTER_STORY_ARCS.find((a) => a.chapterNum === chapterNum);
       if (!arc) return;
@@ -130,6 +165,7 @@ export function App() {
 
       {exportState && (
         <ClassroomExporter
+          submission={exportState.submission}
           chapterTitle={exportState.chapterTitle}
           chapterNum={exportState.chapterNum}
           score={exportState.score}

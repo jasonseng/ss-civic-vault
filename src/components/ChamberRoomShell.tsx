@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { getRegisteredChapterComponent, type ChapterModuleProps } from '../chapters/chapterRegistry';
+import { getRegisteredChapterEntry, type ChapterModuleProps } from '../chapters/chapterRegistry';
 import {
   CHAPTER_7_FINALE,
   resolveCopy,
   type ChapterStoryArc,
   type DifficultyMode,
 } from '../data/storyData';
+import { toUpperDifficulty, type StudentSubmissionData } from '../types/simulation';
 import { recordFinaleChoice, unlockVaultKey } from '../utils/vaultProgress';
 import { CutscenePlayer } from './CutscenePlayer';
 
@@ -15,13 +16,14 @@ export interface ChamberRoomShellProps {
   initialPhase?: 'pre' | 'play' | 'post' | 'finale';
   onExitToHub: () => void;
   onOpenExporter: (payload: {
-    chapterNum: number;
-    chapterTitle: string;
+    chapterNum?: number;
+    chapterTitle?: string;
     score?: number;
     maxScore?: number;
-    reflectionPrompt: string;
-    keyLabel: string;
-    endingBadge: string | null;
+    reflectionPrompt?: string;
+    keyLabel?: string;
+    endingBadge?: string | null;
+    submission?: StudentSubmissionData;
   }) => void;
 }
 
@@ -133,8 +135,29 @@ export function ChamberRoomShell({
     maxScore: arc.defaultTrial.questions.length,
   });
 
-  const CustomModule = getRegisteredChapterComponent(arc.chapterNum);
-  const ActiveTrial = CustomModule ?? DefaultChamberTrial;
+  const entry = getRegisteredChapterEntry(arc.chapterNum);
+  const ActiveTrial = entry?.component ?? DefaultChamberTrial;
+  const difficultyMode = toUpperDifficulty(difficulty);
+
+  if (entry?.selfContainedLifecycle) {
+    const SelfContained = entry.component;
+    return (
+      <SelfContained
+        arc={arc}
+        difficulty={difficulty}
+        difficultyMode={difficultyMode}
+        onComplete={(payload) => {
+          setResult({ score: payload.score, maxScore: payload.maxScore });
+          unlockVaultKey(arc.chapterNum);
+        }}
+        onSubmitData={(submission) => {
+          onOpenExporter({ submission });
+          onExitToHub();
+        }}
+        onExit={onExitToHub}
+      />
+    );
+  }
 
   const handleTrialComplete = (payload: { score: number; maxScore: number }) => {
     setResult({ score: payload.score, maxScore: payload.maxScore });

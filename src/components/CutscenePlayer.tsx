@@ -9,6 +9,7 @@ import {
 } from '../data/storyData';
 import { CastSilhouetteCard } from './CastSilhouetteCard';
 import { KomaMascot } from './KomaMascot';
+import { toLowerDifficulty, type DifficultyModeUpper } from '../types/simulation';
 
 export interface CutsceneChoiceOption {
   id: string;
@@ -22,6 +23,7 @@ export interface CutscenePlayerProps {
   title: string;
   beats: CutsceneBeat[];
   difficulty?: DifficultyMode;
+  difficultyMode?: DifficultyModeUpper;
   skippable?: boolean;
   skipLabel?: string;
   completeLabel?: string;
@@ -36,6 +38,7 @@ export function CutscenePlayer({
   title,
   beats,
   difficulty = 'g2g3',
+  difficultyMode,
   skippable = true,
   skipLabel = 'Skip Briefing',
   completeLabel = 'Continue',
@@ -45,6 +48,7 @@ export function CutscenePlayer({
   onComplete,
   onSkip,
 }: CutscenePlayerProps) {
+  const resolvedDifficulty = difficultyMode ? toLowerDifficulty(difficultyMode) : difficulty;
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [beatIndex, setBeatIndex] = useState(0);
   const [typedCount, setTypedCount] = useState(0);
@@ -65,7 +69,7 @@ export function CutscenePlayer({
   );
 
   const currentBeat = safeBeats[Math.min(beatIndex, safeBeats.length - 1)];
-  const fullText = resolveCopy(currentBeat.text, difficulty);
+  const fullText = resolveCopy(currentBeat.text, resolvedDifficulty);
   const isLastBeat = beatIndex >= safeBeats.length - 1;
   const isTyping = typedCount < fullText.length;
   const showChoices = Boolean(isLastBeat && !isTyping && choices && choices.length > 0);
@@ -97,14 +101,14 @@ export function CutscenePlayer({
     };
   }, []);
 
-  // Typewriter progression (instant under reduced-motion preference)
+  // Typewriter progression (instant under reduced-motion preference or empty customStage beats)
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReduced) {
+    if (prefersReduced || fullText.length === 0 || currentBeat.customStage) {
       setTypedCount(fullText.length);
       return;
     }
@@ -120,7 +124,7 @@ export function CutscenePlayer({
       });
     }, 18);
     return () => window.clearInterval(timer);
-  }, [beatIndex, fullText]);
+  }, [beatIndex, fullText, currentBeat.customStage]);
 
   const handleAdvance = () => {
     if (isTyping) {
@@ -166,7 +170,7 @@ export function CutscenePlayer({
         </h1>
         <div className="cutscene-header__meta">
           <span className="status-chip status-chip--muted">
-            {difficulty === 'g1' ? 'G1 SIMPLIFIED' : 'G2-G3 STANDARD'}
+            {resolvedDifficulty === 'g1' ? 'G1 SIMPLIFIED' : 'G2-G3 STANDARD'}
           </span>
           {skippable && (
             <button type="button" className="btn-noir" onClick={handleSkip}>
@@ -176,64 +180,72 @@ export function CutscenePlayer({
         </div>
       </div>
 
-      <div className="cutscene-stage">
-        <div className="cutscene-portrait">
-          {currentBeat.speaker === 'koma' ? (
-            <KomaMascot mood={currentBeat.komaMood ?? 'smirk'} size={172} />
-          ) : (
-            <CastSilhouetteCard
-              member={CAST_MEMBERS[currentBeat.speaker]}
-              mode="portrait"
-              difficulty={difficulty}
-            />
-          )}
-          <span
-            className="vault-ring-status"
-            style={{ borderColor: speakerMeta.accentHex, color: speakerMeta.accentHex }}
-          >
-            {speakerMeta.role}
-          </span>
-        </div>
-
-        <div className="cutscene-dialogue">
-          {currentBeat.flashBanner && (
-            <div className="cutscene-flash-banner" role="alert">
-              {currentBeat.flashBanner}
-            </div>
-          )}
-
-          <div
-            className="cutscene-speaker"
-            style={{ backgroundColor: speakerMeta.accentHex, color: '#0b0c10' }}
-          >
-            {currentBeat.speakerLabel ?? speakerMeta.name}
+      {currentBeat.customStage ? (
+        <div className="min-h-[300px] bg-[#0a0a0f]">{currentBeat.customStage}</div>
+      ) : (
+        <div className="cutscene-stage">
+          <div className="cutscene-portrait">
+            {currentBeat.speaker === 'koma' ? (
+              <KomaMascot mood={currentBeat.komaMood ?? 'smirk'} size={172} />
+            ) : (
+              <CastSilhouetteCard
+                member={CAST_MEMBERS[currentBeat.speaker]}
+                mode="portrait"
+                difficulty={resolvedDifficulty}
+              />
+            )}
+            <span
+              className="vault-ring-status"
+              style={{ borderColor: speakerMeta.accentHex, color: speakerMeta.accentHex }}
+            >
+              {speakerMeta.role}
+            </span>
           </div>
 
-          <p className="cutscene-text" aria-live="polite">
-            {displayedText}
-            {isTyping && <span aria-hidden="true">▌</span>}
-          </p>
+          <div className="cutscene-dialogue">
+            {currentBeat.flashBanner && (
+              <div className="cutscene-flash-banner" role="alert">
+                {currentBeat.flashBanner}
+              </div>
+            )}
 
-          {currentBeat.keyRewardLabel && (
-            <div className="cutscene-attachment">
-              <span className="cutscene-attachment__label">Vault Cipher Unlocked</span>
-              <strong>{currentBeat.keyRewardLabel}</strong>
+            <div
+              className="cutscene-speaker"
+              style={{ backgroundColor: speakerMeta.accentHex, color: '#0b0c10' }}
+            >
+              {currentBeat.speakerLabel ?? speakerMeta.name}
             </div>
-          )}
 
-          {currentBeat.memoUnlockTitle && currentBeat.memoUnlockSnippet && (
-            <div className="cutscene-attachment cutscene-attachment--memo">
-              <span className="cutscene-attachment__label">
-                Wei Jie&apos;s Redacted Dossier Updated · {currentBeat.memoUnlockTitle}
-              </span>
-              <span>{resolveCopy(currentBeat.memoUnlockSnippet, difficulty)}</span>
-            </div>
-          )}
+            <p className="cutscene-text" aria-live="polite">
+              {displayedText}
+              {isTyping && <span aria-hidden="true">▌</span>}
+            </p>
+
+            {currentBeat.keyRewardLabel && (
+              <div className="cutscene-attachment">
+                <span className="cutscene-attachment__label">Vault Cipher Unlocked</span>
+                <strong>{currentBeat.keyRewardLabel}</strong>
+              </div>
+            )}
+
+            {currentBeat.memoUnlockTitle && currentBeat.memoUnlockSnippet && (
+              <div className="cutscene-attachment cutscene-attachment--memo">
+                <span className="cutscene-attachment__label">
+                  Wei Jie&apos;s Redacted Dossier Updated · {currentBeat.memoUnlockTitle}
+                </span>
+                <span>{resolveCopy(currentBeat.memoUnlockSnippet, resolvedDifficulty)}</span>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {showChoices && choices && (
-        <div className="cutscene-choices" role="group" aria-label={choicesPrompt ? resolveCopy(choicesPrompt, difficulty) : 'Finale choice'}>
+        <div
+          className="cutscene-choices"
+          role="group"
+          aria-label={choicesPrompt ? resolveCopy(choicesPrompt, resolvedDifficulty) : 'Finale choice'}
+        >
           {choicesPrompt && (
             <div
               style={{
@@ -245,7 +257,7 @@ export function CutscenePlayer({
                 textTransform: 'uppercase',
               }}
             >
-              {resolveCopy(choicesPrompt, difficulty)}
+              {resolveCopy(choicesPrompt, resolvedDifficulty)}
             </div>
           )}
           {choices.map((choice) => (
@@ -268,7 +280,7 @@ export function CutscenePlayer({
               <span className="cutscene-choice-btn__label">{choice.label}</span>
               {choice.description && (
                 <span className="cutscene-choice-btn__desc">
-                  {resolveCopy(choice.description, difficulty)}
+                  {resolveCopy(choice.description, resolvedDifficulty)}
                 </span>
               )}
             </button>
@@ -315,7 +327,9 @@ export function CutscenePlayer({
               onClick={handleAdvance}
               autoFocus
             >
-              {isTyping ? 'Reveal Line' : isLastBeat ? completeLabel : 'Next Line'}
+              {isTyping
+                ? 'Reveal Line'
+                : currentBeat.ctaLabel ?? (isLastBeat ? completeLabel : 'Next Line')}
             </button>
           )}
         </div>

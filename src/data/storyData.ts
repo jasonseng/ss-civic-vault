@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { CastId, CastMemberInfo } from '../components/CastSilhouetteCard';
 import type { KomaMood } from '../components/KomaMascot';
 
@@ -20,6 +21,8 @@ export interface CutsceneBeat {
   keyRewardLabel?: string;
   memoUnlockTitle?: string;
   memoUnlockSnippet?: LocalizedCopy | string;
+  customStage?: ReactNode;
+  ctaLabel?: string;
 }
 
 export interface VaultKeyMeta {
@@ -271,11 +274,11 @@ export const CHAPTER_STORY_ARCS: ChapterStoryArc[] = [
   {
     chapterNum: 1,
     issue: 'Issue 1: Citizenship & Governance',
-    chamberCodename: 'The Oath Atrium',
-    syllabusTitle: 'Chapter 1: What does citizenship mean to me?',
+    chamberCodename: 'The Ink Manifesto',
+    syllabusTitle: 'Chapter 1: What Does Citizenship Mean to Me?',
     guidingQuestion: {
       g1: 'What makes someone a real citizen—just a passport, or caring and helping too?',
-      g2g3: 'How do legal status, shared values, identity, and civic participation define citizenship?',
+      g2g3: 'How do legal status, a sense of identity, shared values, and civic participation define citizenship?',
     },
     keyMeta: VAULT_KEYS[0],
     preRoomHook: [
@@ -284,24 +287,24 @@ export const CHAPTER_STORY_ARCS: ChapterStoryArc[] = [
         speaker: 'koma',
         komaMood: 'smirk',
         text: {
-          g1: 'Chamber 01 is flooding! The exit scanner says: "ONLY TRUE CITIZENS MAY PASS."',
-          g2g3: 'Chamber 01 seals are closing. The biometric gate demands a verdict: what qualifies you as a true citizen?',
+          g1: 'Chamber 01 is live! Sign my Zero-Obligation Pass and keep every perk with zero duties!',
+          g2g3: 'Welcome to the Registration Hall. Sign my Zero-Obligation Pass—all perks of citizenship, zero strings attached.',
         },
       },
       {
         id: 'ch1-pre-2',
         speaker: 'rina',
         text: {
-          g1: 'Careful! Papers and rights matter, but is that the whole story?',
-          g2g3: 'Legal status grants rights and obligations, yet citizenship is also lived through identity and participation.',
+          g1: 'Hold on! A deal with no duties is NOT real citizenship.',
+          g2g3: "Wait… a contract with no duties isn't citizenship. That's just a subscription.",
         },
       },
       {
         id: 'ch1-pre-3',
-        speaker: 'aisha',
+        speaker: 'weijie',
         text: {
-          g1: 'Let’s prove who shows up for others when it counts!',
-          g2g3: 'Answer the gate together—show KOMA citizenship is more than a passive label.',
+          g1: 'Four lines in that contract are fake. Pick up the pen and fix them!',
+          g2g3: "Don't sign it. Look under the margin—four clauses were forged.",
         },
       },
     ],
@@ -312,7 +315,7 @@ export const CHAPTER_STORY_ARCS: ChapterStoryArc[] = [
         komaMood: 'alarmed',
         text: {
           g1: 'No way! You smashed Seal 1 already?!',
-          g2g3: 'Impossible—Seal 01 fractured ahead of schedule! Who calibrated your responses?',
+          g2g3: 'Impossible—Seal 01 fractured ahead of schedule! Who taught you to rewrite my manifesto?',
         },
         keyRewardLabel: VAULT_KEYS[0].exportLabel,
       },
@@ -320,35 +323,35 @@ export const CHAPTER_STORY_ARCS: ChapterStoryArc[] = [
         id: 'ch1-post-2',
         speaker: 'weijie',
         text: {
-          g1: 'First note unlocked! Read carefully—the Vault remembers who helps others.',
-          g2g3: 'Dossier fragment 01 decrypted. Check the contract header—someone crossed out "citizens" and wrote "competitors."',
+          g1: 'MEMO 01/07 unlocked! Next clue is in the Switchboard Room.',
+          g2g3: 'MEMO 01/07 decrypted. Check who gets locked OUT after the winner signs—next clue is in the Switchboard Room.',
         },
-        memoUnlockTitle: 'MEMO 01 // THE ERASED OATH',
+        memoUnlockTitle: "MEMO 01/07 // WEI JIE'S REDACTED CLUE #1",
         memoUnlockSnippet: {
-          g1: 'Found KOMA’s first draft: "Citizens protect each other." Someone painted over it in black ink.',
-          g2g3: 'Original charter line recovered: "Citizenship binds rights to mutual responsibility." Overwritten by KOMA Protocol 01.',
+          g1: "MEMO 01/07 — Don't trust the Golden Pass rules. Check who gets locked OUT after the winner signs. Next clue is in the Switchboard Room. — WJ",
+          g2g3: "MEMO 01/07 — Don't trust the Golden Pass rules. Check who gets locked OUT after the winner signs. Next clue is in the Switchboard Room. — WJ",
         },
       },
       {
         id: 'ch1-post-3',
         speaker: 'devon',
         text: {
-          g1: 'One lock down, six to go. Next room runs the whole Vault’s rules!',
-          g2g3: 'Good start—six locks remain. Chamber 02 controls the Vault’s legal machinery.',
+          g1: 'One lock down, six to go. Next stop: the Switchboard Room!',
+          g2g3: 'One seal shattered—six remain. Chamber 02 controls the Vault’s legal switchboard.',
         },
       },
     ],
     redactedMemo: {
-      code: 'WJ-MEMO-01',
-      title: 'The Erased Oath',
+      code: 'MEMO 01/07',
+      title: "Wei Jie's Redacted Clue #1",
       timestamp: '06:42:11 BEFORE LOCKDOWN',
       body: {
-        g1: 'Found the first draft of the Vault oath. It used to say: "Citizens protect each other." Someone scribbled it out and wrote: "Only the fastest wins."',
-        g2g3: 'Recovered the original plaque beneath Chamber 01: citizenship is more than legal status—it rests on shared values and active care. KOMA scraped out "mutual obligation" before sealing us in.',
+        g1: "MEMO 01/07 — Don't trust the Golden Pass rules. Check who gets locked OUT after the winner signs. Next clue is in the Switchboard Room. — WJ",
+        g2g3: "MEMO 01/07 — Don't trust the Golden Pass rules. Check who gets locked OUT after the winner signs. Next clue is in the Switchboard Room. — WJ",
       },
       redactionHint: {
-        g1: 'Shatter Lock 1 to read.',
-        g2g3: 'Requires Key 1: Oath Shard to decrypt.',
+        g1: 'Shatter Lock 1 in The Ink Manifesto to read.',
+        g2g3: 'Requires Key 1: Oath Shard from The Ink Manifesto to decrypt.',
       },
     },
     defaultTrial: {

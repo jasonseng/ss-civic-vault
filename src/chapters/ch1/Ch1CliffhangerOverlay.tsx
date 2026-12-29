@@ -1,0 +1,138 @@
+import { KomaMascot } from '../../components/KomaMascot';
+import { CH1_CLUE_TEXT, CH1_KEY_LABEL } from './ch1Data';
+
+export interface Ch1CliffhangerOverlayProps {
+  scoreSummary: string;
+  onGenerateSubmit: () => void;
+  onBackToHub: () => void;
+}
+
+export function Ch1CliffhangerOverlay({
+  scoreSummary,
+  onGenerateSubmit,
+  onBackToHub,
+}: Ch1CliffhangerOverlayProps) {
+  return (
+    <section
+      aria-labelledby="ch1-cliffhanger-heading"
+      className="mx-auto flex w-full max-w-5xl flex-col gap-6 rounded-sm border-4 border-[#00e5cc] bg-[#0a0a0f] p-5 shadow-[10px_10px_0_rgba(0,229,204,0.35)] sm:p-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-white/15 pb-4">
+        <div>
+          <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#00e5cc] uppercase">
+            Chamber 01 Cleared · Dual Transmission
+          </span>
+          <h2
+            id="ch1-cliffhanger-heading"
+            className="m-0 mt-1 font-['Chakra_Petch',sans-serif] text-2xl font-bold text-[#f4f1ea] uppercase sm:text-3xl"
+          >
+            Seal Shattered &amp; Dossier Unlocked
+          </h2>
+        </div>
+        <span
+          data-testid="ch1-cliffhanger-score"
+          className="border-2 border-[#ffb800] bg-[#1a1506] px-3 py-1.5 font-mono text-xs font-bold text-[#ffb800]"
+        >
+          {scoreSummary}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Card 1 — Vault Seal Shattered */}
+        <article className="relative flex flex-col items-center justify-between gap-4 overflow-hidden border-3 border-[#00e5cc] bg-[#101822] p-6 text-center shadow-[6px_6px_0_#050608]">
+          {/* Animated inline SVG cyan spark burst */}
+          <svg
+            viewBox="0 0 260 260"
+            className="ch1-spark-burst pointer-events-none absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 opacity-40"
+            aria-hidden="true"
+          >
+            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle) => (
+              <polygon
+                key={angle}
+                points="130,130 124,18 136,18"
+                fill={angle % 60 === 0 ? '#00e5cc' : '#38bdf8'}
+                transform={`rotate(${angle} 130 130)`}
+              />
+            ))}
+          </svg>
+
+          <span className="relative z-10 border-2 border-[#f4f1ea] bg-[#ff007f] px-3 py-1 font-mono text-[11px] font-bold tracking-[0.14em] text-white uppercase">
+            Card 1 · Vault Seal Shattered
+          </span>
+
+          <div className="relative z-10">
+            <KomaMascot mood="alarmed" size={160} />
+          </div>
+
+          <div className="ch1-wax-slam relative z-10 my-4 flex flex-col gap-1 border-3 border-[#00e5cc] bg-[#062623] px-5 py-3 shadow-[4px_4px_0_#050608]">
+            <span className="font-mono text-xs font-bold tracking-[0.14em] text-[#00e5cc] uppercase">
+              {CH1_KEY_LABEL}
+            </span>
+            <strong className="font-['Chakra_Petch',sans-serif] text-2xl font-bold text-[#f4f1ea] uppercase">
+              OATH SHARD
+            </strong>
+          </div>
+          <p className="relative z-10 m-0 pt-2 font-mono text-xs text-[#c8c2b6]">
+            KOMA&apos;s Zero-Obligation contract is torn up. Lock #1 on the Vault Door is now
+            shattered.
+          </p>
+        </article>
+
+        {/* Card 2 — Wei Jie's Redacted Clue #1 */}
+        <article className="ch1-torn-edge relative flex flex-col justify-between gap-4 border-3 border-[#a3e635] bg-[#f4efe1] p-6 pb-9 text-[#12131a] shadow-[6px_6px_0_#050608]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#12131a]/40 pb-3">
+            <span className="bg-[#12131a] px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.12em] text-[#a3e635] uppercase">
+              Card 2 · Wei Jie&apos;s Redacted Clue #1
+            </span>
+            <span className="font-mono text-[11px] font-bold text-[#ff007f] uppercase">
+              MEMO 01/07
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <span className="bg-[#050608] px-2 py-0.5 text-[#050608] select-none" aria-hidden="true">
+                REDACTED_ORIGIN
+              </span>
+              <span className="border border-[#12131a] bg-[#ffb800] px-2 py-0.5 font-bold text-[#12131a]">
+                PRIORITY: HIGH
+              </span>
+              <span className="bg-[#050608] px-2 py-0.5 text-[#050608] select-none" aria-hidden="true">
+                EYES_ONLY
+              </span>
+            </div>
+
+            <blockquote
+              data-testid="ch1-clue-memo"
+              className="m-0 border-l-4 border-[#ff007f] bg-white/75 p-4 font-mono text-sm leading-relaxed font-semibold text-[#12131a]"
+            >
+              &ldquo;{CH1_CLUE_TEXT}&rdquo;
+            </blockquote>
+
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#3b3933]">
+              <span className="inline-block h-3 w-24 bg-[#050608]" aria-hidden="true" />
+              <span>Added to Wei Jie&apos;s Dossier Drawer</span>
+            </div>
+          </div>
+
+          <div className="border-t-2 border-dashed border-[#12131a]/40 pt-3 font-mono text-[11px] font-bold tracking-wider text-[#0f5132] uppercase">
+            ✓ Synced to Home Hub Dossier · Next Stop: Chamber 02 (Switchboard Room)
+          </div>
+        </article>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" className="btn-noir" onClick={onBackToHub}>
+          Back to Vault Door
+        </button>
+        <button
+          type="button"
+          className="btn-noir btn-noir--cyan px-6 py-3 text-base"
+          onClick={onGenerateSubmit}
+        >
+          GENERATE MY MANIFESTO &amp; SUBMIT
+        </button>
+      </div>
+    </section>
+  );
+}
