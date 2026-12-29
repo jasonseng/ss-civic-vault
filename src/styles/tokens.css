@@ -1,0 +1,51 @@
+:root {
+  /* Core pop-art noir palette (zero purple on dark) */
+  --bg-ink: #0b0c10;
+  --bg-deep: #06070a;
+  --bg-panel: #13161f;
+  --bg-elevated: #1b202d;
+  --bg-surface-alt: #222838;
+
+  --paper-bone: #f4f1ea;
+  --paper-muted: #c8c2b6;
+  --paper-dim: #928d82;
+
+  --koma-magenta: #ff1e7a;
+  --koma-magenta-soft: rgba(255, 30, 122, 0.16);
+  --gold-pass: #ffb800;
+  --gold-pass-soft: rgba(255, 184, 0, 0.15);
+  --seal-cyan: #00e5cc;
+  --seal-cyan-soft: rgba(0, 229, 204, 0.14);
+  --alert-crimson: #ff3b30;
+  --alert-crimson-soft: rgba(255, 59, 48, 0.18);
+
+  --ink-border: #050608;
+  --line-subtle: rgba(244, 241, 234, 0.16);
+  --line-strong: rgba(244, 241, 234, 0.34);
+
+  /* Typography */
+  --font-display: 'Chakra Petch', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Hard comic shadows & geometry */
+  --shadow-ink-sm: 3px 3px 0 #050608;
+  --shadow-ink: 5px 5px 0 #050608;
+  --shadow-ink-lg: 8px 8px 0 #050608;
+  --shadow-magenta: 5px 5px 0 var(--koma-magenta);
+  --shadow-cyan: 5px 5px 0 var(--seal-cyan);
+  --shadow-gold: 5px 5px 0 var(--gold-pass);
+
+  --radius-sharp: 2px;
+  --radius-panel: 4px;
+  --focus-ring: 3px solid var(--seal-cyan);
+
+  /* Cast accent tokens */
+  --cast-rina: #38bdf8;
+  --cast-devon: #ffb800;
+  --cast-aisha: #10b981;
+  --cast-marcus: #fb7185;
+  --cast-weijie: #a3e635;
+
+  color-scheme: dark;
+}
