@@ -130,6 +130,11 @@ export function ClassroomExporter({
   const resolvedKeyLabel = submission?.keyLabel ?? keyLabel;
   const resolvedEndingBadge = submission?.endingBadge ?? endingBadge ?? null;
   const resolvedArtifacts = submission?.artifactItems ?? artifactItems ?? [];
+  const resolvedArtifactHeading =
+    submission?.artifactHeading ??
+    (resolvedChapterNum === 1
+      ? 'REWRITTEN MANIFESTO CLAUSES (SEALED)'
+      : 'VERIFIED DISPATCH LOG');
 
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -226,8 +231,13 @@ export function ClassroomExporter({
     if (!ctx) return;
 
     const hasArtifacts = resolvedArtifacts.length > 0;
+    const artifactItemsToDraw = resolvedArtifacts.slice(0, 8);
+    const isDenseArtifacts = artifactItemsToDraw.length > 4;
+    const artRowH = isDenseArtifacts ? 44 : 54;
+    const artH = hasArtifacts ? 50 + artifactItemsToDraw.length * artRowH : 0;
+    const refH = hasArtifacts ? 156 : 186;
     const W = 1080;
-    const H = hasArtifacts ? 940 : 680;
+    const H = hasArtifacts ? Math.max(940, 396 + artH + 20 + refH + 92) : 680;
     const dpr = 2;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
@@ -270,8 +280,12 @@ export function ClassroomExporter({
     ctx.fillText(SERIES_TITLE, 56, 86);
 
     ctx.fillStyle = '#f4f1ea';
-    ctx.font = '700 30px "Chakra Petch", sans-serif';
-    ctx.fillText(resolvedChapterTitle.toUpperCase().slice(0, 46), 56, 128);
+    const titleFontSize = resolvedChapterTitle.length > 52 ? 22 : 28;
+    ctx.font = `700 ${titleFontSize}px "Chakra Petch", sans-serif`;
+    const titleLines = wrapCanvasText(ctx, resolvedChapterTitle.toUpperCase(), 756, 2);
+    titleLines.forEach((ln, idx) => {
+      ctx!.fillText(ln, 56, 120 + idx * (titleFontSize + 5));
+    });
 
     // Difficulty badge
     const diffLabel = resolvedDifficulty === 'g1' ? 'G1 SIMPLIFIED' : 'G2-G3 STANDARD';
@@ -285,7 +299,7 @@ export function ClassroomExporter({
     ctx.fillText(diffLabel, 858, 85);
 
     // Optional Key Unlocked Badge
-    let metaY = 166;
+    let metaY = titleLines.length > 1 ? 182 : 166;
     if (resolvedKeyLabel) {
       ctx.font = '700 16px "JetBrains Mono", monospace';
       const badgeW = Math.min(640, ctx.measureText(resolvedKeyLabel).width + 38);
@@ -360,14 +374,21 @@ export function ClassroomExporter({
       ctx.font = '700 12px "JetBrains Mono", monospace';
       ctx.fillText(item.label, item.x + 14, boxY + 22);
       ctx.fillStyle = '#f4f1ea';
-      ctx.font = item.w > 380 && item.value.length > 22 ? '600 16px "Space Grotesk", sans-serif' : '600 22px "Space Grotesk", sans-serif';
-      ctx.fillText(item.value.slice(0, 44), item.x + 14, boxY + 50);
+      if (item.w > 380 && item.value.length > 26) {
+        ctx.font = '600 14px "Space Grotesk", sans-serif';
+        const valLines = wrapCanvasText(ctx, item.value, item.w - 28, 2);
+        valLines.forEach((ln, lineIdx) => {
+          ctx!.fillText(ln, item.x + 14, boxY + 41 + lineIdx * 17);
+        });
+      } else {
+        ctx.font = '600 22px "Space Grotesk", sans-serif';
+        ctx.fillText(item.value.slice(0, 32), item.x + 14, boxY + 50);
+      }
     }
 
-    // Optional Manifesto / Artifact Clauses Panel
+    // Optional Manifesto / Dispatch Log Artifact Panel
     let nextY = boxY + 86;
     if (hasArtifacts) {
-      const artH = 266;
       ctx.fillStyle = '#f5efe0';
       ctx.fillRect(56, nextY, 968, artH);
       ctx.strokeStyle = '#050608';
@@ -376,22 +397,26 @@ export function ClassroomExporter({
 
       ctx.fillStyle = '#ff007f';
       ctx.font = '700 13px "JetBrains Mono", monospace';
-      ctx.fillText('REWRITTEN MANIFESTO CLAUSES (SEALED)', 74, nextY + 26);
+      ctx.fillText(resolvedArtifactHeading.toUpperCase().slice(0, 62), 74, nextY + 26);
 
-      const items = resolvedArtifacts.slice(0, 4);
-      items.forEach((item, idx) => {
-        const ry = nextY + 42 + idx * 54;
+      artifactItemsToDraw.forEach((item, idx) => {
+        const ry = nextY + 40 + idx * artRowH;
+        const badgeH = isDenseArtifacts ? 32 : 38;
         ctx!.fillStyle = '#0b0c10';
-        ctx!.fillRect(74, ry, 210, 38);
+        ctx!.fillRect(74, ry, 218, badgeH);
         ctx!.fillStyle = '#00e5cc';
-        ctx!.font = '700 12px "JetBrains Mono", monospace';
-        ctx!.fillText(item.badge.toUpperCase().slice(0, 22), 84, ry + 24);
+        ctx!.font = isDenseArtifacts
+          ? '700 11px "JetBrains Mono", monospace'
+          : '700 12px "JetBrains Mono", monospace';
+        ctx!.fillText(item.badge.toUpperCase().slice(0, 24), 84, ry + (isDenseArtifacts ? 20 : 24));
 
         ctx!.fillStyle = '#14151c';
-        ctx!.font = '600 14px "Space Grotesk", sans-serif';
-        const wrapped = wrapCanvasText(ctx!, item.text, 704, 2);
+        ctx!.font = isDenseArtifacts
+          ? '600 13px "Space Grotesk", sans-serif'
+          : '600 14px "Space Grotesk", sans-serif';
+        const wrapped = wrapCanvasText(ctx!, item.text, 696, 2);
         wrapped.forEach((ln, lineIdx) => {
-          ctx!.fillText(ln, 298, ry + 16 + lineIdx * 17);
+          ctx!.fillText(ln, 306, ry + (isDenseArtifacts ? 13 : 16) + lineIdx * (isDenseArtifacts ? 15 : 17));
         });
       });
 
@@ -399,7 +424,6 @@ export function ClassroomExporter({
     }
 
     // Reflection Box
-    const refH = hasArtifacts ? 156 : 186;
     ctx.fillStyle = '#13161f';
     ctx.fillRect(56, nextY, 968, refH);
     ctx.strokeStyle = '#ff1e7a';

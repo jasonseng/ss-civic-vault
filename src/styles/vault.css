@@ -1308,6 +1308,9 @@ dialog::backdrop {
 }
 
 .exporter-preview {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -1543,5 +1546,75 @@ dialog::backdrop {
   }
   .ch1-spark-burst {
     animation: ch1-spark-spin 16s linear infinite;
+  }
+}
+
+/* Native <progress> styling per Modern Web Guidance */
+.noir-progress {
+  appearance: none;
+  border: 0 solid;
+  inline-size: 100%;
+  block-size: 14px;
+  border-radius: 2px;
+  overflow: clip;
+  background: var(--progress-bar-track, #0b0f19);
+  box-shadow: inset 0 0 0 2px rgba(244, 241, 234, 0.25);
+}
+
+.noir-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.noir-progress::-webkit-progress-value {
+  background: var(--progress-bar-fill, #00f0ff);
+  transition: inline-size 0.25s ease;
+}
+
+.noir-progress::-moz-progress-bar {
+  background: var(--progress-bar-fill, #00f0ff);
+  transition: inline-size 0.25s ease;
+}
+
+/* Chapter 2 — Switchboard Republic Animations */
+@keyframes ch2-oscilloscope-shift {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -420; }
+}
+
+@keyframes ch2-lamp-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+@keyframes ch2-cable-snap {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ch2-short-buzz {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-5px, 2px, 0); }
+  50% { transform: translate3d(5px, -3px, 0); }
+  75% { transform: translate3d(-3px, -2px, 0); }
+}
+
+.ch2-cable-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch2-oscilloscope {
+    stroke-dasharray: 28 14;
+    animation: ch2-oscilloscope-shift 3.6s linear infinite;
+  }
+  .ch2-lamp-pulse {
+    animation: ch2-lamp-blink 1.4s ease-in-out infinite;
+  }
+  .ch2-cable-path {
+    animation: ch2-cable-snap 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .ch2-short-flash {
+    animation: ch2-short-buzz 0.32s ease-in-out 1;
   }
 }

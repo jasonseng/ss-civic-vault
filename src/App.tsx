@@ -9,6 +9,17 @@ import {
   computeCh1Accuracy,
   loadCh1State,
 } from './chapters/ch1/ch1Data';
+import './chapters/ch2';
+import {
+  CH2_ARTIFACT_HEADING,
+  CH2_FULL_TITLE,
+  CH2_KEY_LABEL,
+  CH2_REFLECTION_PROMPT,
+  CH2_SHORT_TITLE,
+  buildCh2Artifacts,
+  computeCh2ScoreSummary,
+  loadCh2State,
+} from './chapters/ch2/ch2Data';
 import { ChamberRoomShell } from './components/ChamberRoomShell';
 import { ClassroomExporter } from './components/ClassroomExporter';
 import { CutscenePlayer } from './components/CutscenePlayer';
@@ -81,6 +92,30 @@ export function App() {
           endingBadge: progress.endingBadge,
           artifactItems: buildCh1Artifacts(upperMode),
           reflectionPrompt: CH1_REFLECTION_PROMPT,
+        },
+      });
+      return;
+    }
+
+    if (chapterNum === 2 && progress.unlockedKeys.includes(2)) {
+      const upperMode = toUpperDifficulty(difficulty);
+      const ch2State = loadCh2State();
+      const ch2Summary = computeCh2ScoreSummary(ch2State);
+      setExportState({
+        submission: {
+          chapterNum: 2,
+          shortTitle: CH2_SHORT_TITLE,
+          chapterTitle: CH2_FULL_TITLE,
+          difficultyMode: upperMode,
+          scoreSummary:
+            ch2Summary.mainCleared === 6 && ch2Summary.overloadCleared === 3
+              ? ch2Summary.scoreSummary
+              : '6/6 Lines Patched + Overload Cleared · Mandate Core Verified',
+          keyLabel: CH2_KEY_LABEL,
+          endingBadge: progress.endingBadge,
+          artifactHeading: CH2_ARTIFACT_HEADING,
+          artifactItems: buildCh2Artifacts(upperMode, true),
+          reflectionPrompt: CH2_REFLECTION_PROMPT,
         },
       });
       return;

@@ -14,6 +14,7 @@ export interface StudentSubmissionData {
   scoreSummary: string;
   keyLabel?: string;
   endingBadge?: string | null;
+  artifactHeading?: string;
   artifactItems?: ManifestoArtifactItem[];
   reflectionPrompt: string;
   defaultReflection?: string;

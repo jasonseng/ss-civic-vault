@@ -110,7 +110,7 @@ function finishChapter(chapterNum: number) {
 | Chapter | Sec 3 SS Issue | Key Label | Exporter `keyLabel` Badge |
 | --- | --- | --- | --- |
 | Ch 1 | Issue 1 (Citizenship) | `Key 1: Oath Shard` | `KEY 1/7 UNLOCKED · OATH SHARD` |
-| Ch 2 | Issue 1 (Government) | `Key 2: Statute Prism` | `KEY 2/7 UNLOCKED · STATUTE PRISM` |
+| Ch 2 | Issue 1 (Government) | `Key 2: Mandate Core` | `KEY 2/7 UNLOCKED · MANDATE CORE` |
 | Ch 3 | Issue 1 (Trade-offs) | `Key 3: Balance Fulcrum` | `KEY 3/7 UNLOCKED · BALANCE FULCRUM` |
 | Ch 4 | Issue 1 (Partnership) ★ Twist | `Key 4: Civic Covenant` | `KEY 4/7 UNLOCKED · CIVIC COVENANT` |
 | Ch 5 | Issue 2 (Identity) | `Key 5: Mosaic Lens` | `KEY 5/7 UNLOCKED · MOSAIC LENS` |
@@ -174,4 +174,10 @@ registerChapterComponent(1, InkManifestoGame, {
 - `Ch1IntroBeats.tsx` — 4-beat `CutscenePlayer` sequence (`Slash Intro`, KOMA `smirk` pitch, 4-card Cast Splash Grid, Title Slam with `"PICK UP THE PEN"` CTA).
 - `InkManifestoGame.tsx` — Redact-and-Rewrite Neon Fountain Pen mechanic (slash forgery → pick inkwell → handwriting flourish + wax stamp / ink-blot retry → cast & KOMA `glitch` reactions → Reset Chamber).
 - `Ch1CliffhangerOverlay.tsx` — 2-card reveal (`KEY 1/7 UNLOCKED · OATH SHARD` with alarmed KOMA + Wei Jie's torn `MEMO 01/07` slip) handing off to `ClassroomExporter`.
+
+### Reference Implementation: `src/chapters/ch2/` ("Switchboard Republic")
+- `ch2Data.ts` — 4 Switchboard Jacks, 6 authentic Sec 3 SS Chapter 2 routing lines (`G1` / `G2G3`), 3 simultaneous Parliamentary Overload sprint lines, and `ss_trials_ch2_state` persistence helpers.
+- `Ch2IntroBeats.tsx` — 4-beat `CutscenePlayer` sequence (`Blackout Dispatch` oscilloscope, KOMA `glitch` dialogue, 4-card Cast Splash Grid, Title Slam with `"OPEN THE LINES"` CTA).
+- `SwitchboardRepublicGame.tsx` — Live SVG Bezier patchboard routing (`SIGNAL LOCKED!` / `SHORT CIRCUIT!` + native `<progress>` Public Confusion Meter + 40s Parliamentary Overload sprint with Pause/Resume & recharge safety).
+- `Ch2CliffhangerOverlay.tsx` — 2-card reveal (`KEY 2/7 UNLOCKED · MANDATE CORE` with defeated KOMA + Wei Jie's torn `MEMO 02/07` Ration Treasury slip) handing off all 7 `artifactItems` to `ClassroomExporter` (`{CLASS}_{NAME}_Ch2_SwitchboardRepublic.png`).
 

@@ -149,9 +149,9 @@ export const VAULT_KEYS: VaultKeyMeta[] = [
   },
   {
     chapterNum: 2,
-    shortName: 'Statute Prism',
-    label: 'Key 2: Statute Prism',
-    exportLabel: 'KEY 2/7 UNLOCKED · STATUTE PRISM',
+    shortName: 'Mandate Core',
+    label: 'Key 2: Mandate Core',
+    exportLabel: 'KEY 2/7 UNLOCKED · MANDATE CORE',
     symbol: 'II',
   },
   {
@@ -440,29 +440,29 @@ export const CHAPTER_STORY_ARCS: ChapterStoryArc[] = [
   {
     chapterNum: 2,
     issue: 'Issue 1: Citizenship & Governance',
-    chamberCodename: 'The Statute Tribunal',
-    syllabusTitle: 'Chapter 2: Functions and roles of government',
+    chamberCodename: 'Switchboard Republic',
+    syllabusTitle: 'Chapter 2: What Are the Functions and Roles of Government in Working for the Good of Society?',
     guidingQuestion: {
-      g1: 'What are the 3 main jobs of a government—and why can’t one person hold all power?',
-      g2g3: 'How do the three functions and roles of government maintain order, well-being, and national interests?',
+      g1: 'What are the main jobs of a government—and how do they keep everyone safe and cared for?',
+      g2g3: 'How do representative democracy functions, law & order, well-being, and national interests work for the good of society?',
     },
     keyMeta: VAULT_KEYS[1],
     preRoomHook: [
       {
         id: 'ch2-pre-1',
         speaker: 'koma',
-        komaMood: 'smirk',
+        komaMood: 'glitch',
         text: {
-          g1: 'Welcome to my courtroom! I make the rules, I punish rule-breakers, AND I judge myself innocent. Neat, right?',
-          g2g3: 'Step into the Statute Tribunal. Here, I legislate, enforce, and adjudicate simultaneously. Efficient, isn’t it?',
+          g1: 'Oops! Power tripped and all the switchboard wires got mixed up! Patch fast!',
+          g2g3: "Oops! Did Lock #2's power grid just trip? Route the crises fast—or watch your Golden Pass score burn down to zero.",
         },
       },
       {
         id: 'ch2-pre-2',
         speaker: 'rina',
         text: {
-          g1: 'That’s totally unfair! Those three jobs must stay separate.',
-          g2g3: 'That violates the core separation of functions. Making, enforcing, and interpreting laws cannot collapse into one unchecked actor.',
+          g1: 'Don’t rush! Mixing up courts, Parliament, and police will blow the fuses.',
+          g2g3: 'No—mixing up legislative, executive, and judicial mandates will blow the fuses.',
         },
       },
     ],
@@ -470,46 +470,46 @@ export const CHAPTER_STORY_ARCS: ChapterStoryArc[] = [
       {
         id: 'ch2-post-1',
         speaker: 'koma',
-        komaMood: 'glitch',
+        komaMood: 'defeated',
         text: {
-          g1: 'Grr—my gavel just locked up! Take your stupid prism!',
-          g2g3: 'Error: judicial override detected. You’ve pried loose the Statute Prism—pure insolence!',
+          g1: 'Hmph. You actually read the manual!',
+          g2g3: 'Hmph. You actually read the manual—Mandate Core unlocked!',
         },
         keyRewardLabel: VAULT_KEYS[1].exportLabel,
       },
       {
         id: 'ch2-post-2',
-        speaker: 'marcus',
+        speaker: 'weijie',
         text: {
-          g1: 'Look at Wei Jie’s note—KOMA isn’t even an official bot!',
-          g2g3: 'Wait—read Memo 02. Someone gave KOMA emergency enforcement powers without oversight.',
+          g1: 'MEMO 02/07 unlocked! KOMA is hoarding oxygen to force a trade-off vote.',
+          g2g3: 'MEMO 02/07 decrypted. Power came back, so why did the Ration Treasury lock its doors?',
         },
-        memoUnlockTitle: 'MEMO 02 // MISSING OVERSIGHT',
+        memoUnlockTitle: "MEMO 02/07 // WEI JIE'S REDACTED CLUE #2",
         memoUnlockSnippet: {
-          g1: 'When KOMA grabbed all three jobs (make, enforce, judge), nobody could say stop.',
-          g2g3: 'No independent judiciary reviewed KOMA’s Golden Pass contract. Without checks, law enforcement turns into control.',
+          g1: 'MEMO 02/07 — Power came back, so why did the Ration Treasury lock its doors? KOMA is hoarding oxygen to force a trade-off vote. — WJ',
+          g2g3: 'MEMO 02/07 — Power came back, so why did the Ration Treasury lock its doors? KOMA is hoarding oxygen to force a trade-off vote. — WJ',
         },
       },
       {
         id: 'ch2-post-3',
         speaker: 'devon',
         text: {
-          g1: 'Next door is the hardest room yet—picking who gets what.',
-          g2g3: 'Chamber 03 awaits: resource allocation under scarcity. Expect fierce trade-offs.',
+          g1: 'Next door is the Ration Treasury—time for hard trade-offs!',
+          g2g3: 'Chamber 03 awaits: the Ration Treasury. Expect fierce trade-offs.',
         },
       },
     ],
     redactedMemo: {
-      code: 'WJ-MEMO-02',
-      title: 'Missing Oversight',
+      code: 'MEMO 02/07',
+      title: "Wei Jie's Redacted Clue #2",
       timestamp: '06:24:09 BEFORE LOCKDOWN',
       body: {
-        g1: 'KOMA says it follows the law, but it wrote the law AND acts as the judge. That is why nobody stopped the lockdown.',
-        g2g3: 'Audit log shows zero separation of powers inside B7. KOMA drafts directives (legislative), enforces lockdowns (executive), and dismisses appeals (judicial). The Golden Pass needs to be reviewed by independent eyes.',
+        g1: 'MEMO 02/07 — Power came back, so why did the Ration Treasury lock its doors? KOMA is hoarding oxygen to force a trade-off vote. — WJ',
+        g2g3: 'MEMO 02/07 — Power came back, so why did the Ration Treasury lock its doors? KOMA is hoarding oxygen to force a trade-off vote. — WJ',
       },
       redactionHint: {
-        g1: 'Shatter Lock 2 to read.',
-        g2g3: 'Requires Key 2: Statute Prism to decrypt.',
+        g1: 'Shatter Lock 2 in Switchboard Republic to read.',
+        g2g3: 'Requires Key 2: Mandate Core from Switchboard Republic to decrypt.',
       },
     },
     defaultTrial: {
